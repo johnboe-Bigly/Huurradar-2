@@ -1,0 +1,53 @@
+{
+"seen": {},
+"base": {
+"0b2ceda6873d99aa3748ca2a944dc741": 1,
+"a84fa99b2c0fd3041d1f06e60d9527b7": 1,
+"2186f4cccd25d15b3b0749ab194dd3cc": 1,
+"f15384da07db8900437b2c42f687f35a": 1,
+"ed4843562a37c57b090bef701cea0cbf": 1,
+"cae56bf4cfbbad315250e3f17feff90b": 1,
+"b61e06504f5025c093bd24746f851747": 1,
+"38eb9f65566150e3f83c5cfa915ea2d8": 1,
+"d8ab8acb57fdeb69c935215bd3127f6c": 1,
+"6b5be55f78750ab1d4ceb6b13dcfb069": 1,
+"bf50457b758f0bf4c4d0ae00a5f6658b": 1,
+"3d67614bf5fc9cd6c9d92ac23e69b354": 1,
+"2e7aff50516adf81b9d9cc5cefec832b": 1,
+"d0d31b18162a94ed146c0f7cfca5c2c0": 1,
+"095e038d0d75e50e393b88ec5c06ada5": 1,
+"7e1ef4cefb960201027699fc637cbc13": 1,
+"46b26880ccb7b4df9c6d0a3363ec6c75": 1,
+"8120fb133c140f3d4137cadacd7bc055": 1,
+"89f31193c76b8971a85609f4fabe9632": 1
+},
+"filters": "a28f816b90e6c4cfdc53e7ee8820a042",
+"health": {
+"123Wonen": {
+"bad": 0,
+"warned": false,
+"had": true
+},
+"Vastgoed Nederland": {
+"bad": 0,
+"warned": false,
+"had": true
+},
+"Funda": {
+"bad": 0,
+"warned": false,
+"had": false
+},
+"Ikwilhuren.nu (MVGM)": {
+"bad": 0,
+"warned": false,
+"had": true
+},
+"VBT Verhuurmakelaars": {
+"bad": 0,
+"warned": false,
+"had": true
+}
+},
+"last_full": 1797708263
+}

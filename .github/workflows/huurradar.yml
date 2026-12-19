@@ -1,0 +1,52 @@
+name: Huurradar
+
+on:
+  schedule:
+    # Tijden in UTC (GitHub kent geen zomertijd). Ruim genomen; should_run()
+    # in huurradar.py controleert daarna precies op Nederlandse tijd.
+    - cron: "*/5 * * * 1-5"
+    - cron: "0 * * * 0,6"
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Alleen een testmelding sturen"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: huurradar
+  cancel-in-progress: false
+
+jobs:
+  controleren:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Benodigdheden installeren
+        run: pip install --quiet beautifulsoup4==4.12.3
+
+      - name: Sites controleren
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          HUURRADAR_FILTERS: ${{ secrets.HUURRADAR_FILTERS }}
+          HUURRADAR_TEST: ${{ github.event.inputs.test }}
+        run: python huurradar.py
+
+      - name: Geheugen opslaan
+        if: github.event.inputs.test != 'true'
+        run: |
+          git config user.name "huurradar-bot"
+          git config user.email "huurradar-bot@users.noreply.github.com"
+          git add state.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -q -m "Geheugen bijgewerkt [skip ci]" && git push -q)
