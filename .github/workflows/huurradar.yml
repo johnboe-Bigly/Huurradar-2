@@ -4,7 +4,7 @@ on:
   schedule:
     # Tijden in UTC (GitHub kent geen zomertijd). Ruim genomen; should_run()
     # in huurradar.py controleert daarna precies op Nederlandse tijd.
-    - cron: "*/5 * * * 1-5"
+    - cron: "*/15 * * * 1-5"
     - cron: "0 * * * 0,6"
   workflow_dispatch:
     inputs:

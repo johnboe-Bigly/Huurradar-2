@@ -25,7 +25,7 @@ from bs4 import BeautifulSoup
 
 HERE = Path(__file__).parent
 STATE_FILE = HERE / "state.json"
-UA = "Huurradar/1.0 (persoonlijke woningmelder; controleert elke 5 min)"
+UA = "Huurradar/1.0 (persoonlijke woningmelder; controleert elke 15 min)"
 TOPIC = os.environ.get("NTFY_TOPIC", "").strip()
 
 
@@ -218,7 +218,7 @@ def should_run(state):
     now = datetime.now(ZoneInfo("Europe/Amsterdam"))
     wd = now.weekday()  # maandag = 0
     if (wd == 0 and now.hour >= 5) or 1 <= wd <= 4:
-        return True, "werkdag, elke 5 minuten"
+        return True, "werkdag, elke 15 minuten"
     if time.time() - state.get("last_full", 0) >= 55 * 60:
         return True, "weekend, uurlijkse controle"
     return False, "weekend: overgeslagen, minder dan een uur na de vorige controle"
