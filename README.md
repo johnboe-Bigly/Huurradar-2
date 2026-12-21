@@ -1,6 +1,6 @@
 # Huurradar
 
-Controleert een paar huurwoningsites op nieuwe woningen en stuurt ze als pushmelding naar je telefoon via ntfy. Op werkdagen (maandag 05:00 tot en met vrijdag 23:59, Nederlandse tijd) elke 5 minuten, in het weekend elk uur.
+Controleert een paar huurwoningsites op nieuwe woningen en stuurt ze als pushmelding naar je telefoon via ntfy. Op werkdagen (maandag 05:00 tot en met vrijdag 23:59, Nederlandse tijd) elke 15 minuten, in het weekend elk uur.
 
 ## Instellingen
 Alles staat onder **Settings** > **Secrets and variables** > **Actions** > tabblad **Secrets**:
